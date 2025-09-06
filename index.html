@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #ffecd2, #fcb69f, #ff9a9e, #fad0c4);
+      background-size: 800% 800%;
+      animation: bgAnimation 15s ease infinite;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🎂 Heading typewriter */
+    h1 {
+      font-size: 3em;
+      color: #ff4081;
+      text-align: center;
+      margin: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #ff4081;
+      width: 0;
+      animation: typingHeading 3s steps(20, end) forwards, blink 0.8s infinite;
+    }
+
+    @keyframes typingHeading {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .photo {
+      text-align: center;
+      margin-bottom: 20px;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .photo img {
+      max-width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .message {
+      max-width: 600px;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      font-size: 1.1em;
+      line-height: 1.6;
+      text-align: center;
+      z-index: 2;
+      margin-bottom: 40px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .message p {
+      font-size: 1.1em;
+      margin: 15px 0;
+      white-space: pre-line;
+      overflow: hidden;
+      border-right: 2px solid #ff4081;
+      width: 0;
+      animation: typing 4s steps(40, end) forwards, blink 0.8s infinite;
+    }
+
+    .message p:nth-child(1) { animation-delay: 3.5s, 3.5s; }
+    .message p:nth-child(2) { animation-delay: 8s, 8s; }
+    .message p:nth-child(3) { animation-delay: 12.5s, 12.5s; }
+    .message p:nth-child(4) { animation-delay: 17s, 17s; }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* 🎉 Final Emojis */
+    .final-emojis {
+      font-size: 2em;
+      margin-top: 15px;
+      display: inline-block;
+      animation: bounce 1s infinite, glow 2s infinite alternate;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff80ab, 0 0 20px #ff4081; }
+      to { text-shadow: 0 0 30px #ff80ab, 0 0 50px #ff4081; }
+    }
+
+    /* 🎈 Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 3rem;
+      animation: rise 10s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    /* 🎂 Cakes */
+    .cake {
+      position: absolute;
+      top: -50px;
+      font-size: 2.5rem;
+      animation: fall 8s linear infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0); }
+      to { transform: translateY(120vh); }
+    }
+
+    /* 🎶 Music Button */
+    #playMusic {
+      margin: 15px;
+      padding: 10px 20px;
+      background: #ff4081;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎶 Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <button id="playMusic">🎶 Play Birthday Song</button>
+
+  <h1>🎂 Happy Birthday 🎂</h1>
+  
+  <div class="photo" id="photo">
+    <img src="Priyanka.jpg" alt="Birthday Photo">
+  </div>
+
+  <div class="message" id="message">
+    <p>Wish you a many many happy returns of the day! 🎉  
+You are a wonderful person, and I hope your special day is the beginning  
+of happiness and success in your life.</p>
+
+    <p>May all your dreams come true today and always.  
+God bless you always, stay happy, don’t be sad.  
+And remember — don’t be an overthinker, keep smiling always 😊</p>
+
+    <p>The birthday caption is short but full of love and prayers 💐    
+Thanks for being such a strong and beautiful soul. 🙏</p>
+
+    <p class="final-emojis">❤️🥳🎂✨️</p>
+  </div>
+
+  <!-- 🎈 Balloons -->
+  <div class="balloon" style="left:10%">🎈</div>
+  <div class="balloon" style="left:30%; animation-delay:2s">🎈</div>
+  <div class="balloon" style="left:50%; animation-delay:4s">🎈</div>
+  <div class="balloon" style="left:70%; animation-delay:6s">🎈</div>
+  <div class="balloon" style="left:90%; animation-delay:8s">🎈</div>
+
+  <!-- 🎂 Cakes -->
+  <div class="cake" style="left:20%">🍰</div>
+  <div class="cake" style="left:40%; animation-delay:3s">🍰</div>
+  <div class="cake" style="left:60%; animation-delay:5s">🍰</div>
+  <div class="cake" style="left:80%; animation-delay:7s">🍰</div>
+
+  <script>
+    // Show photo & message after heading finishes typing
+    setTimeout(() => {
+      document.getElementById('photo').style.opacity = "1";
+      document.getElementById('message').style.opacity = "1";
+    }, 3500);
+
+    // 🎶 Music play button
+    document.getElementById('playMusic').addEventListener('click', () => {
+      const music = document.getElementById('bgMusic');
+      music.play();
+      document.getElementById('playMusic').innerText = "🎶 Music Playing...";
+    });
+  </script>
+</body>
+</html>
